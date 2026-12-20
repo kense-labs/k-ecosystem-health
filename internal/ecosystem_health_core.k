@@ -1,4 +1,4 @@
-namespace core;
+namespace ecosystem_health_core;
 
 import std;
 

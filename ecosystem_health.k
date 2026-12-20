@@ -1,7 +1,7 @@
 namespace ecosystem_health;
 
 import std;
-import .internal.core;
+import .internal.ecosystem_health_core;
 
 struct HealthReport {
     ok:           bool = false,
@@ -15,7 +15,7 @@ fn health_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn count_activity(commits_90d: i64, days_since_release: i64, crit_issues: i64) -> HealthReport {
-    if !core::non_neg3(commits_90d, days_since_release, crit_issues) {
+    if !ecosystem_health_core::non_neg3(commits_90d, days_since_release, crit_issues) {
         return HealthReport { ok: false, rc: 1, .. };
     }
     var status: i64 = 0;
