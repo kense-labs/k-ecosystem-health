@@ -1,0 +1,8 @@
+{
+  "scope": "开源库维护活跃度统计与健康评分器，综合近期提交数、距离上次发版天数与未决严重缺陷数判定健康/告警/沉寂。",
+  "domain": "提交数、沉寂天数与严重缺陷数共 16 组维护活跃度验证。",
+  "mutant": [
+    "    if days_since_release <= 90 && commits_90d >= 3 && crit_issues == 0 { status = 2; }",
+    "    if days_since_release <= 90 && commits_90d >= 3 { status = 2; }"
+  ]
+}
